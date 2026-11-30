@@ -70,7 +70,37 @@ PROJECT1/
 
 ---
 
-## 🚀 Quick Start
+## 🚀 Quick Start (Docker — Recommended)
+
+The entire application (FastAPI backend, React frontend, SQLite database with auto-seeding) can be built and launched with a single command:
+
+```bash
+docker compose up --build
+```
+
+### 🌐 Access Points
+
+| Service | URL | Notes |
+|---------|-----|-------|
+| **Frontend** | [http://localhost:8080](http://localhost:8080) | Production Nginx build with React Router SPA routing |
+| **Backend API** | [http://localhost:8000](http://localhost:8000) | FastAPI REST API with health check at `/api/health` |
+| **API Documentation** | [http://localhost:8000/docs](http://localhost:8000/docs) | Interactive Swagger UI docs |
+
+### 🛑 Stopping the Application
+
+```bash
+# Stop containers
+docker compose down
+
+# Stop and remove persistent database volume (resets all data)
+docker compose down -v
+```
+
+---
+
+## 💻 Alternative: Manual Local Development
+
+If running without Docker:
 
 ### 1. Backend Setup
 
